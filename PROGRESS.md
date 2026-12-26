@@ -1,5 +1,9 @@
 # EKSPERTO project progress
 
+## 2026-12-26 - Initial GitHub push (dhonaa-wii/eksperto-app)
+
+Initialized git on `main` and pushed the project to the public repo https://github.com/dhonaa-wii/eksperto-app. Commits use the GitHub noreply email. Verified before pushing that no staged file contained the app's secrets, and confirmed after pushing that `.env` and `.mcp.json` are absent on GitHub while `.env.example` is present.
+
 ## 2026-12-26 - Secrets kept out of version control (.gitignore)
 
 Audited secret storage before a first GitHub commit. The project is not yet a git repository. App secrets (APP_KEY, MAIL_PASSWORD, GOOGLE_CLIENT_SECRET, seed password) live only in `.env`, which is already ignored, and `config/` reads them through `env()`. No hardcoded keys were found in `app`, `config`, `resources`, `routes`, `database`, or `tests`. Added `.mcp.json` (holds the Stitch Google API key) and `/.playwright-mcp` (local browser logs) to `.gitignore`. Before the first push, run `git status` to confirm neither `.env` nor `.mcp.json` is staged.
