@@ -1,0 +1,300 @@
+<svg width="1440" height="420" fill="none" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient cx="78%" cy="32%" id="skyGlowRef" r="65%">
+<stop offset="0%" stop-color="#4297dc" stop-opacity="0.6">
+</stop>
+<stop offset="30%" stop-color="#1d5a8d" stop-opacity="0.4">
+</stop>
+<stop offset="70%" stop-color="#0c2a46" stop-opacity="0.8">
+</stop>
+<stop offset="100%" stop-color="#051829" stop-opacity="0.98">
+</stop>
+</radialGradient>
+<linearGradient id="sunAtmosphere" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#b7ebff" stop-opacity="0.35">
+</stop>
+<stop offset="100%" stop-color="#0d3455" stop-opacity="0">
+</stop>
+</linearGradient>
+<linearGradient id="mountainGradLit" x1="0.3" x2="0.7" y1="0" y2="1">
+<stop offset="0%" stop-color="#659c40">
+</stop>
+<stop offset="40%" stop-color="#3e762c">
+</stop>
+<stop offset="80%" stop-color="#224c1a">
+</stop>
+<stop offset="100%" stop-color="#11280f">
+</stop>
+</linearGradient>
+<linearGradient id="mountainGradShadow" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#2b5c20">
+</stop>
+<stop offset="100%" stop-color="#0e230c">
+</stop>
+</linearGradient>
+<linearGradient id="mistGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#8ed5ff" stop-opacity="0.35">
+</stop>
+<stop offset="100%" stop-color="#0c2d4a" stop-opacity="0">
+</stop>
+</linearGradient>
+<linearGradient id="glassTowerLit" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#67b3e8" stop-opacity="0.95">
+</stop>
+<stop offset="45%" stop-color="#2f7ab4" stop-opacity="0.85">
+</stop>
+<stop offset="50%" stop-color="#c1e5ff" stop-opacity="0.95">
+</stop>
+<stop offset="100%" stop-color="#12436d" stop-opacity="0.9">
+</stop>
+</linearGradient>
+<linearGradient id="towerHighlight" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.8">
+</stop>
+<stop offset="60%" stop-color="#69c6f2" stop-opacity="0.2">
+</stop>
+<stop offset="100%" stop-color="#113a5a" stop-opacity="0.9">
+</stop>
+</linearGradient>
+<linearGradient id="bladeShade" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffffff">
+</stop>
+<stop offset="60%" stop-color="#e4f0fa">
+</stop>
+<stop offset="100%" stop-color="#9abed9">
+</stop>
+</linearGradient>
+<radialGradient cx="50%" cy="50%" id="hubRingGlow" r="50%">
+<stop offset="85%" stop-color="#3788c7" stop-opacity="0">
+</stop>
+<stop offset="93%" stop-color="#78dbff" stop-opacity="0.4">
+</stop>
+<stop offset="98%" stop-color="#a2edff" stop-opacity="0.7">
+</stop>
+<stop offset="100%" stop-color="#245e8c" stop-opacity="0">
+</stop>
+</radialGradient>
+<pattern height="36" id="smartGridHex" patternUnits="userSpaceOnUse" width="36">
+<circle cx="18" cy="18" fill="#67d7f7" fill-opacity="0.3" r="1.2">
+</circle>
+<path d="M18 0 L18 14 M18 22 L18 36 M0 18 L14 18 M22 18 L36 18" stroke="#4cbfe0" stroke-opacity="0.14" stroke-width="0.6">
+</path>
+</pattern>
+<filter height="140%" id="softGlow" width="140%" x="-20%" y="-20%">
+<feGaussianBlur result="blur" stdDeviation="4">
+</feGaussianBlur>
+<feComposite in="SourceGraphic" in2="blur" operator="over">
+</feComposite>
+</filter>
+</defs>
+<rect fill="url(#skyGlowRef)" height="100%" width="100%">
+</rect>
+<rect fill="url(#smartGridHex)" height="420" width="900" x="540" y="0">
+</rect>
+<rect fill="url(#sunAtmosphere)" height="180" width="100%">
+</rect>
+<path d="M 480 140 Q 560 115 650 135 T 820 120 T 1000 130 T 1200 115 T 1440 125 L 1440 220 L 480 220 Z" fill="#316794" fill-opacity="0.22">
+</path>
+<g id="mountains">
+<path d="M 680 420 Q 820 230 960 150 Q 1100 240 1260 420 Z" fill="url(#mountainGradShadow)" opacity="0.7">
+</path>
+<path d="M 810 420 L 980 148 L 1020 156 L 1180 420 Z" fill="url(#mountainGradLit)">
+</path>
+<path d="M 980 148 L 1020 156 L 1140 420 L 1010 420 Z" fill="url(#mountainGradShadow)" opacity="0.5">
+</path>
+<path d="M 760 270 Q 980 230 1240 260 L 1240 310 Q 980 280 760 310 Z" fill="url(#mistGrad)">
+</path>
+<path d="M 720 420 Q 850 310 990 330 T 1280 300 Q 1380 290 1440 330 L 1440 420 Z" fill="#2d6323" opacity="0.95">
+</path>
+<path d="M 650 420 Q 820 340 980 370 T 1360 350 L 1440 370 L 1440 420 Z" fill="#1b4414">
+</path>
+</g>
+<g id="wind-turbines">
+<g transform="translate(1120, 160)">
+<polygon fill="url(#bladeShade)" points="-4,180 4,180 2.2,0 -2.2,0">
+</polygon>
+<circle cx="0" cy="0" fill="#f0f7ff" r="6" stroke="#a3c6e2" stroke-width="1.5">
+</circle>
+<circle cx="0" cy="-2" fill="#ff4444" filter="url(#softGlow)" r="1.8">
+</circle>
+<path d="M 0 -2 Q 2 -55 0 -85 Q -3 -55 0 -2 Z" fill="url(#bladeShade)">
+</path>
+<path d="M 1.5 1 Q 50 25 74 46 Q 44 29 1.5 1 Z" fill="url(#bladeShade)">
+</path>
+<path d="M -1.5 1 Q -48 27 -72 48 Q -43 27 -1.5 1 Z" fill="url(#bladeShade)">
+</path>
+</g>
+<g opacity="0.92" transform="translate(1035, 195)">
+<polygon fill="url(#bladeShade)" points="-3,145 3,145 1.8,0 -1.8,0">
+</polygon>
+<circle cx="0" cy="0" fill="#f0f7ff" r="4.5">
+</circle>
+<path d="M 0 -1 Q 1.5 -40 0 -62 Q -2 -40 0 -1 Z" fill="url(#bladeShade)" transform="rotate(35)">
+</path>
+<path d="M 0 -1 Q 1.5 -40 0 -62 Q -2 -40 0 -1 Z" fill="url(#bladeShade)" transform="rotate(155)">
+</path>
+<path d="M 0 -1 Q 1.5 -40 0 -62 Q -2 -40 0 -1 Z" fill="url(#bladeShade)" transform="rotate(275)">
+</path>
+</g>
+<g opacity="0.85" transform="translate(1225, 205)">
+<polygon fill="url(#bladeShade)" points="-2.5,135 2.5,135 1.5,0 -1.5,0">
+</polygon>
+<circle cx="0" cy="0" fill="#f0f7ff" r="4">
+</circle>
+<path d="M 0 -1 Q 1.5 -35 0 -54 Q -2 -35 0 -1 Z" fill="url(#bladeShade)" transform="rotate(18)">
+</path>
+<path d="M 0 -1 Q 1.5 -35 0 -54 Q -2 -35 0 -1 Z" fill="url(#bladeShade)" transform="rotate(138)">
+</path>
+<path d="M 0 -1 Q 1.5 -35 0 -54 Q -2 -35 0 -1 Z" fill="url(#bladeShade)" transform="rotate(258)">
+</path>
+</g>
+</g>
+<g id="telecom-tower" opacity="0.95" transform="translate(600, 30)">
+<line stroke="#a5cbe8" stroke-linecap="round" stroke-width="3.2" x1="55" x2="20" y1="35" y2="380">
+</line>
+<line stroke="#a5cbe8" stroke-linecap="round" stroke-width="3.2" x1="65" x2="100" y1="35" y2="380">
+</line>
+<g stroke="#d44242" stroke-width="2.2">
+<line x1="53" x2="67" y1="75" y2="75">
+</line>
+<line x1="50" x2="70" y1="120" y2="120">
+</line>
+<line x1="46" x2="74" y1="170" y2="170">
+</line>
+<line x1="41" x2="79" y1="225" y2="225">
+</line>
+<line x1="35" x2="85" y1="285" y2="285">
+</line>
+<line x1="28" x2="92" y1="350" y2="350">
+</line>
+<line x1="53" x2="70" y1="75" y2="120">
+</line>
+<line x1="67" x2="50" y1="75" y2="120">
+</line>
+<line x1="50" x2="74" y1="120" y2="170">
+</line>
+<line x1="70" x2="46" y1="120" y2="170">
+</line>
+<line x1="46" x2="79" y1="170" y2="225">
+</line>
+<line x1="74" x2="41" y1="170" y2="225">
+</line>
+<line x1="41" x2="85" y1="225" y2="285">
+</line>
+<line x1="79" x2="35" y1="225" y2="285">
+</line>
+<line x1="35" x2="92" y1="285" y2="350">
+</line>
+<line x1="85" x2="28" y1="285" y2="350">
+</line>
+</g>
+<line stroke="#f0f7ff" stroke-width="3.5" x1="60" x2="60" y1="0" y2="45">
+</line>
+<circle cx="60" cy="2" fill="#ff2a2a" filter="url(#softGlow)" r="3.5">
+</circle>
+<circle cx="48" cy="65" fill="#e5f2fc" r="9" stroke="#70aedb" stroke-width="1.8">
+</circle>
+<circle cx="72" cy="90" fill="#ffffff" r="11" stroke="#70aedb" stroke-width="1.8">
+</circle>
+<ellipse cx="60" cy="145" fill="#225780" rx="16" ry="6" stroke="#7edcf8" stroke-width="1.5">
+</ellipse>
+<path d="M 32 30 A 30 30 0 0 1 88 30" fill="none" opacity="0.8" stroke="#7ce8ff" stroke-dasharray="3 3" stroke-width="2">
+</path>
+<path d="M 20 20 A 46 46 0 0 1 100 20" fill="none" opacity="0.55" stroke="#7ce8ff" stroke-dasharray="4 4" stroke-width="1.5">
+</path>
+</g>
+<g id="smart-city-skyline">
+<rect fill="#0d3455" height="240" opacity="0.7" width="38" x="770" y="180">
+</rect>
+<rect fill="#0d3455" height="275" opacity="0.7" width="46" x="835" y="145">
+</rect>
+<rect fill="#0d3455" height="230" opacity="0.7" width="42" x="920" y="190">
+</rect>
+<polygon fill="url(#glassTowerLit)" points="750,220 786,180 786,420 750,420">
+</polygon>
+<line stroke="#a5e2ff" stroke-width="1.5" x1="786" x2="786" y1="180" y2="420">
+</line>
+<g stroke="#b3e8ff" stroke-opacity="0.45" stroke-width="0.8">
+<line x1="756" x2="780" y1="230" y2="230">
+</line>
+<line x1="756" x2="780" y1="255" y2="255">
+</line>
+<line x1="756" x2="780" y1="280" y2="280">
+</line>
+<line x1="756" x2="780" y1="305" y2="305">
+</line>
+<line x1="756" x2="780" y1="330" y2="330">
+</line>
+<line x1="756" x2="780" y1="355" y2="355">
+</line>
+</g>
+<polygon fill="url(#glassTowerLit)" points="795,130 835,100 855,100 855,420 795,420">
+</polygon>
+<polygon fill="url(#towerHighlight)" opacity="0.85" points="835,100 855,100 855,420 835,420">
+</polygon>
+<line stroke="#e5f7ff" stroke-width="2.2" x1="795" x2="835" y1="130" y2="100">
+</line>
+<line opacity="0.7" stroke="#a5e5ff" stroke-width="1" x1="810" x2="810" y1="120" y2="420">
+</line>
+<line opacity="0.7" stroke="#a5e5ff" stroke-width="1" x1="825" x2="825" y1="110" y2="420">
+</line>
+<line opacity="0.85" stroke="#ffffff" stroke-width="1.4" x1="842" x2="842" y1="100" y2="420">
+</line>
+<polygon fill="url(#glassTowerLit)" points="865,160 910,135 910,420 865,420">
+</polygon>
+<line stroke="#a5e2ff" stroke-width="2" x1="865" x2="910" y1="160" y2="135">
+</line>
+<g stroke="#9de2ff" stroke-opacity="0.4" stroke-width="0.8">
+<line x1="872" x2="902" y1="180" y2="180">
+</line>
+<line x1="872" x2="902" y1="210" y2="210">
+</line>
+<line x1="872" x2="902" y1="240" y2="240">
+</line>
+<line x1="872" x2="902" y1="270" y2="270">
+</line>
+<line x1="872" x2="902" y1="300" y2="300">
+</line>
+</g>
+</g>
+<g filter="url(#softGlow)" id="smart-nodes">
+<line opacity="0.75" stroke="#7eedfe" stroke-dasharray="4 3" stroke-width="1.8" x1="660" x2="770" y1="120" y2="90">
+</line>
+<line opacity="0.85" stroke="#7eedfe" stroke-dasharray="4 3" stroke-width="1.8" x1="770" x2="835" y1="90" y2="100">
+</line>
+<line opacity="0.75" stroke="#7eedfe" stroke-dasharray="4 3" stroke-width="1.8" x1="835" x2="960" y1="100" y2="75">
+</line>
+<line opacity="0.8" stroke="#7eedfe" stroke-dasharray="4 3" stroke-width="1.8" x1="960" x2="1035" y1="75" y2="110">
+</line>
+<line opacity="0.7" stroke="#7eedfe" stroke-dasharray="4 3" stroke-width="1.8" x1="1035" x2="1120" y1="110" y2="80">
+</line>
+<circle cx="660" cy="120" fill="#62e6fe" r="4" stroke="#ffffff" stroke-width="1.5">
+</circle>
+<circle cx="770" cy="90" fill="#62e6fe" r="5" stroke="#ffffff" stroke-width="1.8">
+</circle>
+<circle cx="835" cy="100" fill="#a2f4ff" r="6" stroke="#ffffff" stroke-width="2">
+</circle>
+<circle cx="960" cy="75" fill="#62e6fe" r="4.5" stroke="#ffffff" stroke-width="1.5">
+</circle>
+<circle cx="1035" cy="110" fill="#62e6fe" r="5" stroke="#ffffff" stroke-width="1.8">
+</circle>
+<circle cx="1120" cy="80" fill="#62e6fe" r="4" stroke="#ffffff" stroke-width="1.5">
+</circle>
+</g>
+<g id="smart-community-wheel" opacity="0.45" transform="translate(890, 240)">
+<circle cx="0" cy="0" fill="none" r="160" stroke="url(#towerHighlight)" stroke-width="4">
+</circle>
+<circle cx="0" cy="0" fill="none" r="142" stroke="#6ce4ff" stroke-dasharray="10 6" stroke-width="1.5">
+</circle>
+<circle cx="0" cy="0" fill="none" opacity="0.6" r="120" stroke="#4ca4dc" stroke-width="2">
+</circle>
+<line stroke="#ffffff" stroke-width="3.5" x1="0" x2="0" y1="-160" y2="-120">
+</line>
+<line stroke="#ffffff" stroke-width="3.5" x1="152" x2="114" y1="50" y2="38">
+</line>
+<line stroke="#ffffff" stroke-width="3.5" x1="-152" x2="-114" y1="50" y2="38">
+</line>
+<line stroke="#ffffff" stroke-width="3.5" x1="95" x2="70" y1="-130" y2="-96">
+</line>
+</g>
+</svg>
