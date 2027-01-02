@@ -1,4 +1,5 @@
 <div role="status" aria-live="polite" aria-atomic="true" class="update-notice" @if (!session('status')) hidden @endif>
+    @if (session('status') && !session('status_info'))<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>@endif
     <span>{{ session('status') }}</span>
 </div>
 <x-loading-dialog id="update-loading" icon="save">Saving…</x-loading-dialog>
@@ -18,7 +19,9 @@
             clearTimeout(timer);
             notice.hidden = true;
             dialog.querySelector('p').textContent = label;
-            dialog.querySelector('.mode-switch-symbol').textContent = event.target.dataset.updateIcon || 'save';
+            const symbol = dialog.querySelector('.mode-switch-symbol');
+            symbol.textContent = event.target.dataset.updateIcon || 'save';
+            symbol.classList.toggle('is-security', symbol.textContent === 'lock');
             dialog.showModal();
         });
         window.addEventListener('pageshow', event => {

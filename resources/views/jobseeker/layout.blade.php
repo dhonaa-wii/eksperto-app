@@ -4,77 +4,43 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') | EKSPERTO</title>
+    <x-font-preload />
     @vite('resources/css/landing.css')
 </head>
 <body class="jobseeker-page font-body-md text-on-surface">
-    @php($employerMode = $user->canAccessEmployerProfile())
+    @php
+        $employerMode = $user->canAccessEmployerProfile();
+        $jobPostLinks = collect([
+            'employer.requests.create' => 'Post a job',
+            'employer.requests.index' => 'Posted jobs',
+            'employer.requests.drafts' => 'Drafts',
+        ])->map(fn ($label, $route) => ['label' => $label, 'url' => route($route), 'current' => request()->routeIs($route)]);
+    @endphp
     <header class="jobseeker-header">
         <div class="jobseeker-header-inner">
+            <button class="nav-menu-button" type="button" aria-label="Main menu" aria-expanded="false" aria-controls="dashboard-menu">
+                <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            </button>
             <a class="jobseeker-brand" href="{{ route($user->homeRoute()) }}">
                 <span class="jobseeker-brand-copy"><strong>EKSPERTO</strong></span>
             </a>
-            <nav class="jobseeker-nav" aria-label="Dashboard navigation">
-                <a href="{{ route($user->homeRoute()) }}" @if(request()->routeIs($user->homeRoute())) class="is-active" aria-current="page" @endif>Home</a>
+            <nav id="dashboard-menu" class="jobseeker-nav" aria-label="Dashboard navigation">
+                <a href="{{ route($user->homeRoute()) }}" @if(request()->routeIs($user->homeRoute())) class="is-active" aria-current="page" @endif><span class="nav-label" data-label="Home">Home</span></a>
                 @if ($employerMode)
-                    <details class="service-request-nav">
-                        <summary @class(['is-active' => request()->routeIs('employer.requests.*')])>Request service <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
-                        <div class="jobseeker-profile-options">
-                            <a href="{{ route('employer.requests.index') }}" @if(request()->routeIs('employer.requests.index')) aria-current="page" @endif>Posted request</a>
-                            <a href="{{ route('employer.requests.create') }}" @if(request()->routeIs('employer.requests.create')) aria-current="page" @endif>New request</a>
-                        </div>
-                    </details>
-                    <script>
-                        const serviceNav = document.querySelector('.service-request-nav');
-                        const serviceTrigger = serviceNav.querySelector('summary');
-                        let openedOnHover = false;
-
-                        serviceNav.addEventListener('pointerenter', event => {
-                            if (event.pointerType === 'mouse' && !serviceNav.open) {
-                                openedOnHover = true;
-                                serviceNav.open = true;
-                            }
-                        });
-                        serviceNav.addEventListener('pointerleave', event => {
-                            if (event.pointerType === 'mouse' && openedOnHover && !serviceNav.querySelector('a:focus')) {
-                                serviceNav.open = false;
-                            }
-                            openedOnHover = false;
-                        });
-                        serviceTrigger.addEventListener('click', event => {
-                            if (openedOnHover && serviceNav.open && event.detail > 0) event.preventDefault();
-                            openedOnHover = false;
-                        });
-                        document.addEventListener('pointerdown', event => {
-                            if (!serviceNav.contains(event.target)) serviceNav.open = false;
-                        });
-                        serviceNav.addEventListener('focusout', event => {
-                            if (!serviceNav.contains(event.relatedTarget)) serviceNav.open = false;
-                        });
-                        document.addEventListener('keydown', event => {
-                            if (event.key === 'Escape' && serviceNav.open) {
-                                serviceNav.open = false;
-                                serviceTrigger.focus();
-                            }
-                        });
-                    </script>
+                    <x-nav-group label="Job post" :links="$jobPostLinks" :active="request()->routeIs('employer.requests.*')" />
                 @else
-                    <a role="link" aria-disabled="true">Find Jobs</a>
-                    <a role="link" aria-disabled="true">Applications <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></a>
-                    <a role="link" aria-disabled="true">Job Orders</a>
-                    <a role="link" aria-disabled="true">Completed Projects <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></a>
+                    <a href="{{ route('jobseeker.jobs.index') }}" @if(request()->routeIs('jobseeker.jobs.*')) class="is-active" aria-current="page" @endif><span class="nav-label" data-label="Find Jobs">Find Jobs</span></a>
+                    <a role="link" aria-disabled="true"><span class="nav-label" data-label="Applications">Applications</span> <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></a>
                 @endif
             </nav>
-            <label class="jobseeker-search">
-                <span class="material-symbols-outlined" aria-hidden="true">search</span>
-                <span class="sr-only">Search jobs, skills, or credentials</span>
-                <input type="search" placeholder="Search jobs, skills, credentials" readonly>
-                <span class="material-symbols-outlined jobseeker-search-tune" aria-hidden="true">tune</span>
-            </label>
             <div class="jobseeker-tools">
-                <button class="jobseeker-notifications" type="button" disabled aria-label="Notifications (preview)">
-                    <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
-                    <span class="jobseeker-notification-dot" aria-hidden="true"></span>
-                </button>
+                @if ($employerMode)
+                    <x-employer-notifications :user="$user" />
+                @else
+                    <button class="jobseeker-notifications" type="button" disabled aria-label="Notifications (preview)">
+                        <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+                    </button>
+                @endif
                 <x-profile-dropdown :name="$user->name" :role="$employerMode ? 'Employer' : 'Job Seeker'" :employer-mode="$employerMode">
                     <x-slot:avatar>
                         @if (\App\Support\PersonalProfilePhoto::path($user))
@@ -99,6 +65,32 @@
             </div>
         </div>
     </header>
+    <script>
+        (() => {
+            const menu = document.getElementById('dashboard-menu');
+            const button = document.querySelector('.nav-menu-button');
+            const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+            const setOpen = open => button.setAttribute('aria-expanded', String(open));
+
+            button.addEventListener('click', () => setOpen(!isOpen()));
+            document.addEventListener('pointerdown', event => {
+                if (!menu.contains(event.target) && !button.contains(event.target)) setOpen(false);
+            });
+            document.querySelector('.jobseeker-profile').addEventListener('pointerenter', event => {
+                if (event.pointerType === 'mouse') setOpen(false);
+            });
+            menu.addEventListener('focusout', event => {
+                if (event.relatedTarget && !menu.contains(event.relatedTarget) && event.relatedTarget !== button) setOpen(false);
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && isOpen()) {
+                    setOpen(false);
+                    button.focus();
+                }
+            });
+            window.matchMedia('(min-width: 64rem)').addEventListener('change', () => setOpen(false));
+        })();
+    </script>
     <main class="jobseeker-main">@yield('content')</main>
     <footer class="jobseeker-footer">
         <div class="jobseeker-footer-inner">

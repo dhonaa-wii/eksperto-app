@@ -28,6 +28,6 @@
     @endunless
     <form method="POST" action="{{ route('logout') }}">
         @csrf
-        <button class="rounded-lg bg-primary px-5 py-2.5 text-label-lg text-white hover:bg-primary-container">Log out</button>
+        <button class="rounded-lg tap-target bg-primary px-4 py-2 text-label-lg text-white hover:bg-primary-container">Log out</button>
     </form>
 </x-account-layout>

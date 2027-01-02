@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\Notifications\VerifyEmailCode;
+use App\Support\PersonalProfilePhoto;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -36,6 +38,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'verification_digest',
         'setup_answers',
         'organization_rejection_reason',
+        'application_review',
         'google_id',
     ];
 
@@ -52,7 +55,13 @@ class User extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
             'setup_answers' => 'encrypted:array',
             'organization_rejection_reason' => 'encrypted',
+            'application_review' => 'encrypted:array',
         ];
+    }
+
+    public function bookmarkedJobs(): BelongsToMany
+    {
+        return $this->belongsToMany(ServiceRequest::class, 'job_bookmarks');
     }
 
     public function hasCompletedSetup(): bool
@@ -62,6 +71,15 @@ class User extends Authenticatable implements MustVerifyEmail
             'institution' => $this->institution_verification_status !== null,
             default => true,
         };
+    }
+
+    public function canReturnToEmployer(): bool
+    {
+        $answers = $this->setup_answers ?? [];
+
+        return !$this->is_admin && $this->account_type === 'personal' && !$this->setup_completed_at
+            && ($answers['mode'] ?? null) === 'job_seeker' && !empty($answers['completed_modes']['employer'])
+            && $this->employer_verification_status === 'verified';
     }
 
     public function needsEmailVerification(): bool
@@ -88,8 +106,12 @@ class User extends Authenticatable implements MustVerifyEmail
         }
 
         if ($this->account_type === 'personal' && ($this->setup_answers['mode'] ?? null) === 'employer'
-            && in_array($this->employer_verification_status, ['pending', 'rejected'], true)) {
+            && in_array($this->employer_verification_status, ['pending', 'returned', 'rejected'], true)) {
             return 'employer.pending';
+        }
+
+        if (in_array($this->account_type, ['company', 'institution'], true)) {
+            return 'employer.dashboard';
         }
 
         return $this->account_type === 'personal' ? match ($this->setup_answers['mode'] ?? null) {
@@ -111,6 +133,45 @@ class User extends Authenticatable implements MustVerifyEmail
             'institution' => $this->institution_verification_status === 'verified',
             default => false,
         };
+    }
+
+    public function scopeEmployersWithStatus(\Illuminate\Database\Eloquent\Builder $query, string ...$statuses): void
+    {
+        $query->where('is_admin', false)->where(function ($query) use ($statuses) {
+            foreach (['company' => 'company', 'institution' => 'institution', 'personal' => 'employer'] as $type => $prefix) {
+                $query->orWhere(fn ($match) => $match->where('account_type', $type)->whereIn($prefix.'_verification_status', $statuses));
+            }
+        });
+    }
+
+    public function isVerifiedEmployer(): bool
+    {
+        return !$this->is_admin && $this->{$this->verificationColumn()} === 'verified';
+    }
+
+    public function employerDisplayName(): string
+    {
+        $names = $this->employerNames();
+
+        return ($names[$this->employerOrganization().'_name'] ?? null) ?: reset($names);
+    }
+
+    // The photo that stands for this employer: a logo for organizations, a portrait for individuals.
+    public function employerPhotoKind(): ?string
+    {
+        if ($this->employerOrganization()) {
+            return isset($this->setup_answers['employer_media']['logo']) ? 'logo' : null;
+        }
+
+        return PersonalProfilePhoto::path($this) ? 'portrait' : null;
+    }
+
+    public function verificationColumn(): string
+    {
+        return match ($this->account_type) {
+            'company', 'institution' => $this->account_type,
+            default => 'employer',
+        }.'_verification_status';
     }
 
     public function employerOrganization(): ?string
@@ -147,11 +208,22 @@ class User extends Authenticatable implements MustVerifyEmail
         return $names;
     }
 
+    public function applicationSubmittedAt(): ?string
+    {
+        return $this->account_type === 'personal'
+            ? ($this->setup_answers['employer_submitted_at'] ?? null)
+            : $this->setup_completed_at;
+    }
+
+    public function applicationResubmittedAt(): ?string
+    {
+        return collect($this->application_review['history'] ?? [])->where('event', 'resubmitted')->last()['at'] ?? null;
+    }
+
     public function reviewSubmissionDate(): ?string
     {
-        $submitted = $this->setup_answers['name_review']['submitted_at'] ?? ($this->account_type === 'personal'
-            ? ($this->setup_answers['employer_submitted_at'] ?? null)
-            : $this->setup_completed_at);
+        $submitted = $this->setup_answers['name_review']['submitted_at']
+            ?? $this->applicationResubmittedAt() ?? $this->applicationSubmittedAt();
 
         return $submitted ? \Illuminate\Support\Carbon::parse($submitted)->timezone('Asia/Manila')->format('M j, Y') : null;
     }

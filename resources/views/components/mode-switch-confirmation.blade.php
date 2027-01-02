@@ -1,7 +1,7 @@
 @if (session()->has('mode_switched'))
     <div id="mode-switch-confirmation" role="status"
         class="update-notice">
-        <span class="material-symbols-outlined text-secondary" aria-hidden="true">check_circle</span>
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
         Switched to {{ session('mode_switched') }}
     </div>
     <script>

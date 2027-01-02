@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>EKSPERTO | Connecting Expertise with Opportunity</title>
+        <x-font-preload />
         @vite(['resources/css/landing.css', 'resources/js/landing.js'])
     </head>
     <body class="bg-surface font-body-md text-body-md text-on-surface">
@@ -13,11 +14,11 @@
                     <span class="font-headline-sm text-headline-sm tracking-tight text-primary">EKSPERTO</span>
                 </a>
                 <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-8 xl:gap-12">
-                    <a aria-current="location" class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#home">Home</a>
-                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#about">About</a>
-                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#opportunities">Opportunities</a>
-                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#how-it-works">How It Works</a>
-                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#contact">Contact</a>
+                    <a aria-current="location" class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#home"><span class="nav-label" data-label="Home">Home</span></a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#about"><span class="nav-label" data-label="About">About</span></a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#opportunities"><span class="nav-label" data-label="Opportunities">Opportunities</span></a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#how-it-works"><span class="nav-label" data-label="How It Works">How It Works</span></a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#contact"><span class="nav-label" data-label="Contact">Contact</span></a>
                 </nav>
                 <div class="flex items-center gap-space-md shrink-0">
                     <div class="hidden sm:flex items-center gap-space-sm">
@@ -55,8 +56,8 @@
                             <h1 class="font-display-lg text-display-lg font-bold text-white tracking-tight leading-tight drop-shadow-[0_2px_12px_rgba(0,18,36,0.65)]">Your Skills. Your Opportunity. Your Future.</h1>
                             <p class="font-body-lg text-body-lg text-[#bed9f3] max-w-xl leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]">Discover opportunities that match your expertise, connect with employers, and build your professional future with EKSPERTO.</p>
                             <div class="flex flex-wrap items-center gap-space-md pt-space-sm">
-                                <a class="px-space-lg py-3 rounded-xl bg-gradient-to-b from-[#008ba0] to-[#005763] hover:from-[#009cb4] hover:to-[#006674] text-white font-label-lg text-label-lg transition-all shadow-[0_4px_16px_rgba(0,104,116,0.5),inset_0_1px_0_rgba(255,255,255,0.4)] border border-[#3fd1e5]/60" href="#opportunities">Find Opportunities</a>
-                                <a class="px-space-lg py-3 rounded-xl bg-[#0f3b5e]/80 hover:bg-[#164c75] text-[#d6efff] font-label-lg text-label-lg transition-all shadow-[0_3px_12px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.2)] border border-[#4387be]/50 backdrop-blur-md" href="#employers">Hire Skilled Workers</a>
+                                <a class="px-space-lg tap-target py-2 rounded-xl bg-gradient-to-b from-[#008ba0] to-[#005763] hover:from-[#009cb4] hover:to-[#006674] text-white font-label-lg text-label-lg transition-all shadow-[0_4px_16px_rgba(0,104,116,0.5),inset_0_1px_0_rgba(255,255,255,0.4)] border border-[#3fd1e5]/60" href="#opportunities">Find Opportunities</a>
+                                <a class="px-space-lg tap-target py-2 rounded-xl bg-[#0f3b5e]/80 hover:bg-[#164c75] text-[#d6efff] font-label-lg text-label-lg transition-all shadow-[0_3px_12px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.2)] border border-[#4387be]/50 backdrop-blur-md" href="#employers">Hire Skilled Workers</a>
                             </div>
                         </div>
                     </div>
@@ -81,7 +82,7 @@
                                 <p class="font-body-md text-body-md text-on-surface-variant">Connect with qualified applicants and manage recruitment.</p>
                             </div>
                             <div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm space-y-space-sm">
-                                <span class="material-symbols-outlined text-tertiary text-[28px]">admin_panel_settings</span>
+                                <span class="material-symbols-outlined text-tertiary-container text-[28px]">admin_panel_settings</span>
                                 <h2 class="font-title-md text-title-md text-on-surface">Employment Administrators</h2>
                                 <p class="font-body-md text-body-md text-on-surface-variant">Support organized employment facilitation and monitoring.</p>
                             </div>
@@ -122,7 +123,7 @@
                                     <option>Seasonal</option>
                                 </select>
                             </div>
-                            <button class="w-full text-center px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" type="submit">Search Opportunities</button>
+                            <button class="w-full text-center tap-target px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" type="submit">Search Opportunities</button>
                         </form>
                         <p id="search-result" role="status">
                         </p>
@@ -202,7 +203,7 @@
                             <div data-job class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-space-md">
                                 <div class="space-y-space-sm">
                                     <div class="flex items-center justify-between">
-                                        <span class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+                                        <span class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
                                             <span class="material-symbols-outlined">agriculture</span>
                                         </span>
                                         <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm">Seasonal</span>
@@ -266,7 +267,7 @@
                             </div>
                         </div>
                         <div class="text-center pt-space-md">
-                            <a class="inline-flex items-center gap-space-sm px-space-lg py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" href="#opportunities">
+                            <a class="inline-flex items-center gap-space-sm px-space-lg tap-target py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" href="#opportunities">
                                 <span>Explore More Opportunities</span>
                                 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                             </a>
@@ -307,7 +308,7 @@
                                 <h2 class="font-headline-lg text-headline-lg text-on-surface">Bridging Expertise and Employment Opportunities</h2>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant">EKSPERTO is a digital employment and skilled-service platform that connects individuals with opportunities based on their skills, qualifications, experience, and professional interests. It provides job seekers with a space to showcase their expertise and accomplishments while helping employers discover suitable applicants for their workforce needs. Through intelligent matching and organized employment processes, EKSPERTO makes finding opportunities and skilled professionals more accessible and efficient.</p>
                                 <div class="pt-space-sm">
-                                    <a class="inline-flex items-center gap-space-sm px-space-lg py-3 rounded-lg bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" href="#about">
+                                    <a class="inline-flex items-center gap-space-sm px-space-lg tap-target py-2 rounded-lg bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" href="#about">
                                         <span>Learn More</span>
                                         <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                                     </a>
@@ -339,7 +340,7 @@
                                     <p class="font-title-md text-title-md text-on-primary">Semantic Matching</p>
                                 </div>
                                 <div class="bg-primary p-space-md rounded-lg text-center space-y-space-xs">
-                                    <span class="material-symbols-outlined text-tertiary-fixed text-[28px]">work_outline</span>
+                                    <span class="material-symbols-outlined text-secondary-fixed text-[28px]">work_outline</span>
                                     <p class="font-title-md text-title-md text-on-primary">Relevant Opportunities</p>
                                 </div>
                             </div>
@@ -347,19 +348,19 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
                             <div class="flex items-start gap-space-sm">
-                                <span class="material-symbols-outlined text-tertiary-fixed shrink-0">check_circle</span>
+                                <span class="material-symbols-outlined text-secondary-fixed shrink-0">check_circle</span>
                                 <p class="font-body-md text-body-md text-on-primary">Discover relevant employment opportunities</p>
                             </div>
                             <div class="flex items-start gap-space-sm">
-                                <span class="material-symbols-outlined text-tertiary-fixed shrink-0">check_circle</span>
+                                <span class="material-symbols-outlined text-secondary-fixed shrink-0">check_circle</span>
                                 <p class="font-body-md text-body-md text-on-primary">Reduce unnecessary job searching</p>
                             </div>
                             <div class="flex items-start gap-space-sm">
-                                <span class="material-symbols-outlined text-tertiary-fixed shrink-0">check_circle</span>
+                                <span class="material-symbols-outlined text-secondary-fixed shrink-0">check_circle</span>
                                 <p class="font-body-md text-body-md text-on-primary">Connect with suitable employers</p>
                             </div>
                             <div class="flex items-start gap-space-sm">
-                                <span class="material-symbols-outlined text-tertiary-fixed shrink-0">check_circle</span>
+                                <span class="material-symbols-outlined text-secondary-fixed shrink-0">check_circle</span>
                                 <p class="font-body-md text-body-md text-on-primary">Support informed hiring decisions</p>
                             </div>
                         </div>
@@ -408,7 +409,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <a class="inline-block px-space-lg py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" href="#opportunities">Find Opportunities</a>
+                                <a class="inline-block px-space-lg tap-target py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" href="#opportunities">Find Opportunities</a>
                             </div>
 
                             <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm space-y-space-lg">
@@ -446,7 +447,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <a class="inline-block px-space-lg py-3 rounded-lg bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" href="#employers">Hire Skilled Workers</a>
+                                <a class="inline-block px-space-lg tap-target py-2 rounded-lg bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" href="#employers">Hire Skilled Workers</a>
                             </div>
                         </div>
                     </div>
@@ -459,7 +460,7 @@
                         <h2 class="font-headline-lg text-headline-lg text-on-surface">Built for Trust and Professionalism</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
                             <div class="bg-surface-container-low p-space-lg rounded-xl space-y-space-sm">
-                                <span class="material-symbols-outlined text-primary text-[28px]">verified_user</span>
+                                <span class="material-symbols-outlined text-tertiary-container text-[28px]">verified_user</span>
                                 <h3 class="font-title-md text-title-md text-on-surface">Account Verification</h3>
                                 <p class="font-body-md text-body-md text-on-surface-variant">Support identity and organization verification to strengthen platform accountability.</p>
                             </div>
@@ -474,7 +475,7 @@
                                 <p class="font-body-md text-body-md text-on-surface-variant">Provide clear documentation of agreed employment terms, duties, schedules, and compensation.</p>
                             </div>
                             <div class="bg-surface-container-low p-space-lg rounded-xl space-y-space-sm">
-                                <span class="material-symbols-outlined text-tertiary text-[28px]">health_and_safety</span>
+                                <span class="material-symbols-outlined text-tertiary-container text-[28px]">health_and_safety</span>
                                 <h3 class="font-title-md text-title-md text-on-surface">Ratings and Workplace Safety</h3>
                                 <p class="font-body-md text-body-md text-on-surface-variant">Encourage responsible employment practices through feedback and workplace safety awareness.</p>
                             </div>
@@ -490,15 +491,15 @@
                                 <p class="font-body-lg text-body-lg text-on-surface-variant">EKSPERTO supports employment facilitation by connecting skilled individuals and employers through an organized digital platform. By making professional qualifications, employment opportunities, and hiring processes more accessible, the platform aims to support workforce development and stronger connections between communities and industries.</p>
                                 <ul class="space-y-space-sm pt-space-sm">
                                     <li class="flex items-center gap-space-sm font-body-md text-body-md text-on-surface">
-                                        <span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span> Accessible employment opportunities</li>
+                                        <span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span> Accessible employment opportunities</li>
                                     <li class="flex items-center gap-space-sm font-body-md text-body-md text-on-surface">
-                                        <span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span> Professional development</li>
+                                        <span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span> Professional development</li>
                                     <li class="flex items-center gap-space-sm font-body-md text-body-md text-on-surface">
-                                        <span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span> Organized employment processes</li>
+                                        <span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span> Organized employment processes</li>
                                     <li class="flex items-center gap-space-sm font-body-md text-body-md text-on-surface">
-                                        <span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span> Community and industry connections</li>
+                                        <span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span> Community and industry connections</li>
                                     <li class="flex items-center gap-space-sm font-body-md text-body-md text-on-surface">
-                                        <span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span> Employment monitoring and facilitation</li>
+                                        <span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span> Employment monitoring and facilitation</li>
                                 </ul>
                             </div>
                             <div class="lg:col-span-6">
@@ -593,8 +594,8 @@
                         <h2 class="font-display-sm text-display-sm text-on-primary">Build Your Future with EKSPERTO</h2>
                         <p class="font-body-lg text-body-lg text-inverse-on-surface max-w-2xl mx-auto">Whether you are looking for your next opportunity or searching for skilled individuals, EKSPERTO brings expertise and employment together.</p>
                         <div class="flex flex-wrap justify-center gap-space-md">
-                            <a class="px-space-xl py-3 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg hover:bg-surface-container transition-colors" href="{{ route('register') }}">Create an Account</a>
-                            <a class="px-space-xl py-3 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-secondary transition-colors" href="{{ route(auth()->check() ? 'account' : 'login') }}">{{ auth()->check() ? 'My account' : 'Log In' }}</a>
+                            <a class="px-space-xl tap-target py-2 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg hover:bg-surface-container transition-colors" href="{{ route('register') }}">Create an Account</a>
+                            <a class="px-space-xl tap-target py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-secondary transition-colors" href="{{ route(auth()->check() ? 'account' : 'login') }}">{{ auth()->check() ? 'My account' : 'Log In' }}</a>
                         </div>
                         <div class="flex flex-wrap justify-center gap-space-lg pt-space-md font-label-md text-label-md text-primary-fixed">
                             <span class="flex items-center gap-1">

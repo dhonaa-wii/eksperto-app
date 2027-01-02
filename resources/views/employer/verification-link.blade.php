@@ -1,1 +1,1 @@
-<a class="employer-badge" href="{{ route('employer.profile', ['tab' => 'verification']) }}"><span class="material-symbols-outlined" aria-hidden="true">verified</span>{{ $badge }}</a>
+<a class="employer-badge" href="#verification"><span class="material-symbols-outlined" aria-hidden="true">verified</span>{{ $badge }}</a>

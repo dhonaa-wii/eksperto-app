@@ -73,6 +73,8 @@ class JobSeekerSetupTest extends TestCase
         $this->get(route('jobseeker.dashboard'))
             ->assertOk()
             ->assertSee('Dashboard navigation')
+            ->assertSee('aria-controls="dashboard-menu"', false)->assertSee('id="dashboard-menu"', false)
+            ->assertDontSee('nav-menu-group', false)
             ->assertSee('<main class="jobseeker-main"></main>', false)
             ->assertSee('Help Center')
             ->assertSee('Juan Cruz');
@@ -81,7 +83,9 @@ class JobSeekerSetupTest extends TestCase
             ->assertSee('Deaf or hard of hearing')->assertSee('Acquired')->assertDontSee('1381300001')
             ->assertSee($user->email)->assertSee('Tiling')->assertSee('Masonry')->assertSee('Nearby')->assertSee('Immediate');
         $this->assertSame($answers, $user->fresh()->setup_answers);
-        $this->get(route('jobseeker.profile'))->assertSee(route('jobseeker.resume'))->assertDontSee('Download PDF');
+        $this->get(route('jobseeker.profile'))->assertSee(route('jobseeker.resume'))->assertDontSee('Download PDF')
+            ->assertSee('View resume')->assertSeeInOrder(['kumplitid jobs', 'pleys huldir'])->assertDontSee('Active jobs')
+            ->assertDontSee('aria-label="Profile sections"', false);
         $this->get(route('jobseeker.resume'))->assertOk()->assertSee('Download PDF')->assertSee('Tiling')
             ->assertSee('Wiring')->assertSee($user->email)->assertSee('Filipino')->assertSee('Self-employed')
             ->assertSee('Nearby')->assertSee('Immediate')->assertDontSee('1950-10-10')->assertSee('School history');

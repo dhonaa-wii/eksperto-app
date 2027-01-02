@@ -23,5 +23,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('access-admin', fn (User $user): bool => $user->is_admin === true);
         Gate::define('access-employer-requests', fn (User $user): bool => $user->canAccessEmployerProfile());
+        Gate::define('view-employer-pages', fn (User $user): bool => $user->is_admin || $user->homeRoute() === 'jobseeker.dashboard');
+        Gate::define('access-job-listings', fn (User $user): bool => $user->homeRoute() === 'jobseeker.dashboard');
     }
 }

@@ -2,7 +2,7 @@
 <div>
     <label for="{{ $name }}">{{ $label }}</label>
     <div class="relative flex items-center">
-        @if($icon)<span aria-hidden="true" class="auth-icon material-symbols-outlined">{{ $icon }}</span>@endif
+        @if($icon)<span aria-hidden="true" @class(['auth-icon material-symbols-outlined', 'is-security' => $icon === 'lock'])>{{ $icon }}</span>@endif
         <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" required
             @if($type !== 'password') value="{{ old($name, $value) }}" @endif
             @error($name) aria-invalid="true" @enderror

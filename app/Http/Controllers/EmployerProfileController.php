@@ -2,13 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\RequestStatus;
+use App\Models\ServiceRequest;
 use App\Models\User;
 use App\Support\AccountSetup;
 use App\Support\Industries;
 use App\Support\PersonalProfilePhoto;
 use App\Support\PhilippineAddress;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
@@ -18,19 +23,84 @@ class EmployerProfileController extends Controller
     {
         $user = $request->user();
         abort_unless($user->canAccessEmployerProfile(), 403);
-        $organization = $user->employerOrganization();
-        $answers = $user->setup_answers ?? [];
-        $tab = $request->query('tab', 'overview');
-        if ($tab === 'photos') {
+
+        return $this->page($user, true);
+    }
+
+    public function visit(Request $request, int $id)
+    {
+        if ($this->isOwner($request, $id)) {
             return redirect()->route('employer.profile');
         }
-        abort_unless(in_array($tab, ['overview', 'verification'], true), 404);
-        $industry = Industries::label($answers['industry'] ?? null);
-        $address = $organization === 'business'
-            ? PhilippineAddress::businessDisplay($answers) : PhilippineAddress::display($answers);
-        $status = $user->{($user->account_type === 'personal' ? 'employer' : $user->account_type).'_verification_status'};
 
-        return response()->view('employer.profile', compact('user', 'organization', 'answers', 'tab', 'industry', 'address', 'status'))
+        return $this->page($this->visible($request, $id), false);
+    }
+
+    public function visitPhoto(Request $request, int $id, string $kind)
+    {
+        $employer = $this->visible($request, $id);
+        abort_unless($kind === 'portrait' || $employer->employerOrganization(), 404);
+
+        return $this->photoResponse($employer, $kind);
+    }
+
+    public function job(Request $request, int $id, int $job)
+    {
+        $employer = $this->visible($request, $id);
+        $job = $this->postedJobs($employer)->with(['jobTasks', 'skills', 'industryRecord'])->findOrFail($job);
+
+        return response()->view('employer.job', compact('employer', 'job'))->header('Cache-Control', 'private, no-store');
+    }
+
+    public function jobImage(Request $request, int $id, int $job)
+    {
+        $path = $this->postedJobs($this->visible($request, $id))->findOrFail($job)->image_path;
+        $disk = Storage::disk('local');
+        abort_unless($path && $disk->exists($path), 404);
+
+        return $disk->response($path, null, ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    private function isOwner(Request $request, int $id): bool
+    {
+        return $request->user()->id === $id && $request->user()->canAccessEmployerProfile();
+    }
+
+    private function visible(Request $request, int $id): User
+    {
+        abort_unless($this->isOwner($request, $id) || Gate::allows('view-employer-pages'), 403);
+
+        // Administrators also open profiles while an application is under review.
+        $statuses = $request->user()->is_admin ? ['verified', 'pending'] : ['verified'];
+
+        return User::employersWithStatus(...$statuses)->findOrFail($id);
+    }
+
+    private function postedJobs(User $employer): Builder
+    {
+        $viewer = request()->user();
+
+        return ServiceRequest::where('user_id', $employer->id)->where('status', '!=', RequestStatus::Draft)
+            ->unless($viewer->is_admin || $viewer->is($employer), fn (Builder $jobs) => $jobs->notExpired());
+    }
+
+    private function page(User $employer, bool $isOwner)
+    {
+        $organization = $employer->employerOrganization();
+        $answers = $employer->setup_answers ?? [];
+        $industry = Industries::label($answers['industry'] ?? null);
+        if ($isOwner) {
+            $address = $organization === 'business'
+                ? PhilippineAddress::businessDisplay($answers) : PhilippineAddress::display($answers);
+        } else {
+            // Visitors never see the street or an older typed address.
+            $places = $organization === 'business' ? PhilippineAddress::businessFields($answers) : $answers;
+            $address = PhilippineAddress::display(Arr::only($places, ['region', 'area', 'city', 'barangay']));
+        }
+        $status = $employer->{$employer->verificationColumn()};
+        $jobs = $this->postedJobs($employer)->with('industryRecord')->latest()->latest('id')->simplePaginate(10);
+
+        return response()->view('employer.profile', compact('employer', 'isOwner', 'organization', 'answers', 'industry', 'address', 'status', 'jobs'))
             ->header('Cache-Control', 'private, no-store');
     }
 
@@ -165,6 +235,12 @@ class EmployerProfileController extends Controller
     {
         $user = $request->user();
         $this->authorizePhoto($user, $kind);
+
+        return $this->photoResponse($user, $kind);
+    }
+
+    private function photoResponse(User $user, string $kind)
+    {
         if ($kind === 'portrait' && $user->account_type === 'personal') {
             return PersonalProfilePhoto::show($user);
         }

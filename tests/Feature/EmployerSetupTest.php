@@ -46,7 +46,7 @@ class EmployerSetupTest extends TestCase
         $this->post($setup, ['step' => 'business_permit', 'business_permit' => UploadedFile::fake()->create('permit.pdf', 100, 'application/pdf')])->assertSessionHasNoErrors();
         $this->get($setup)->assertSee('holding a valid ID');
         $this->post($setup, ['step' => 'id_photo', 'id_photo' => $this->photo()])->assertSessionHasNoErrors();
-        $this->get($setup)->assertSee('under review');
+        $this->get($setup)->assertSee('Under review');
         $this->post($setup, ['step' => 'id_photo', 'id_photo' => $this->photo()])->assertRedirect($setup);
         $this->assertSame('Sample Street', $user->fresh()->setup_answers['street']);
         $this->assertCount(2, Storage::disk('local')->allFiles());
@@ -61,7 +61,8 @@ class EmployerSetupTest extends TestCase
         $this->get(route('admin.applications.show', $user))->assertOk()->assertSee('Market Street')->assertSee('<img src="'.$url.'"', false);
         $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/png')
             ->assertHeader('Content-Disposition', 'inline; filename=id_photo.png');
-        $this->post(route('admin.applications.decide', $user), ['decision' => 'verify'])->assertRedirect();
+        $this->post(route('admin.applications.decide', $user), ['decision' => 'verify', 'revision' => 0,
+            'items' => array_map(fn () => ['status' => 'ok'], \App\Support\EmployerApplication::parts($user->fresh()))])->assertSessionHasNoErrors()->assertRedirect();
         $this->actingAs($user->fresh())->post(route('employer.switch'))->assertRedirect(route('employer.dashboard'));
         $this->actingAs($user->fresh())->get(route('account'))->assertSee('Employer mode');
         $this->get(route('jobseeker.dashboard'))->assertForbidden();
@@ -84,7 +85,8 @@ class EmployerSetupTest extends TestCase
         $this->assertCount(1, Storage::disk('local')->allFiles());
         $this->actingAs(User::factory()->create(['is_admin' => true]))
             ->get(route('admin.applications.document', [$user, 'business_permit']))->assertNotFound();
-        $this->post(route('admin.applications.decide', $user), ['decision' => 'reject', 'reason' => 'ID is unreadable.'])->assertRedirect();
+        $this->post(route('admin.applications.decide', $user), ['decision' => 'reject', 'revision' => 0,
+            'items' => ['id_photo' => ['status' => 'problem', 'reasons' => ['other'], 'other' => 'ID is unreadable.']]])->assertRedirect();
         $this->actingAs($user->fresh())->post(route('employer.switch'))->assertRedirect($setup);
         $this->get($setup)->assertSee('ID is unreadable.');
         $this->get(route('jobseeker.dashboard'))->assertOk();

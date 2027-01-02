@@ -42,6 +42,7 @@ class AccountSetupController extends Controller
             'sectionProgress' => 100 * (array_search($index, $sectionSteps, true) + 1) / count($sectionSteps),
             'label' => AccountSetup::label($step, $answers['account_type'] ?? null), 'options' => $options,
             'value' => $answers[$step] ?? (in_array($step, ['name', 'mobile'], true) ? $user->$step : null),
+            'returnsToEmployer' => $user->canReturnToEmployer(),
             'age' => isset($answers['dob']) ? AccountSetup::age($answers['dob']) : null,
             'last' => $step === end($steps) && !in_array($step, ['disability', 'owns_business'], true),
             'submitsVerification' => $step === end($steps) && (in_array($answers['account_type'] ?? null, ['company', 'institution'], true) || $step === 'id_photo'),

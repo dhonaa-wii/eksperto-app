@@ -46,6 +46,61 @@ class PhilippineAddress
         return implode(', ', array_filter(array_reverse($parts))) ?: ($answers['company_address'] ?? '');
     }
 
+    // Polygons of [latitude, longitude] points, or null when the barangay has no known boundary.
+    public static function barangayBoundary(?string $barangay): ?array
+    {
+        static $boundaries = [];
+        if (!preg_match('/^\d{10}$/D', (string) $barangay)) {
+            return null;
+        }
+        $city = substr($barangay, 0, 7);
+        $path = resource_path('data/psgc/boundaries/'.$city.'.json');
+        $boundaries[$city] ??= File::exists($path) ? File::json($path) : [];
+
+        return $boundaries[$city][$barangay] ?? null;
+    }
+
+    // Address codes of the barangay at a point, or null when no barangay is there.
+    public static function codesAt(float $latitude, float $longitude): ?array
+    {
+        $cities = File::json(resource_path('data/psgc/bounds.json'));
+        // Simplified boundaries leave gaps of a few meters, so points about 20 m away are tried next.
+        foreach ([[0, 0], [.0002, 0], [-.0002, 0], [0, .0002], [0, -.0002]] as [$north, $east]) {
+            [$lat, $lng] = [$latitude + $north, $longitude + $east];
+            foreach ($cities as $key => ['box' => $box, 'codes' => $codes]) {
+                if ($lat < $box[0] || $lng < $box[1] || $lat > $box[2] || $lng > $box[3]) {
+                    continue;
+                }
+                foreach (File::json(resource_path('data/psgc/boundaries/'.$key.'.json')) as $barangay => $polygons) {
+                    foreach ($polygons as $rings) {
+                        if (self::contains($rings, $lat, $lng)) {
+                            return $codes + ['barangay' => (string) $barangay];
+                        }
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // Even-odd rule across all rings, so a point inside a hole is outside the polygon.
+    private static function contains(array $rings, float $lat, float $lng): bool
+    {
+        $inside = false;
+        foreach ($rings as $ring) {
+            for ($i = 0, $j = count($ring) - 1; $i < count($ring); $j = $i++) {
+                [[$lat1, $lng1], [$lat2, $lng2]] = [$ring[$i], $ring[$j]];
+                if (($lat1 > $lat) !== ($lat2 > $lat)
+                    && $lng < ($lng2 - $lng1) * ($lat - $lat1) / ($lat2 - $lat1) + $lng1) {
+                    $inside = !$inside;
+                }
+            }
+        }
+
+        return $inside;
+    }
+
     public static function options(string $step, array $answers): array
     {
         $regions = collect(File::json(resource_path('data/psgc/index.json'))['regions']);

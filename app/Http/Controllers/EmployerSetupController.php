@@ -20,8 +20,11 @@ class EmployerSetupController extends Controller
     {
         $user = $request->user()->refresh();
         $this->requireMode($user, 'job_seeker');
-        if ($user->employer_verification_status !== null) {
-            return response()->view('auth.employer-setup', compact('user'))->header('Cache-Control', 'private, no-store');
+        if (!in_array($user->employer_verification_status, [null, 'verified'], true)) {
+            return app(EmployerApplicationController::class)->show($request);
+        }
+        if ($user->employer_verification_status === 'verified') {
+            return response()->view('auth.employer-setup')->header('Cache-Control', 'private, no-store');
         }
 
         $answers = $user->setup_answers;
@@ -70,6 +73,20 @@ class EmployerSetupController extends Controller
             $user->save();
 
             return redirect()->route($user->homeRoute())->with('mode_switched', $toJobSeeker ? 'Job Seeker' : 'Employer');
+        });
+    }
+
+    public function returnToEmployer(Request $request)
+    {
+        return DB::transaction(function () use ($request) {
+            $user = User::whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
+            abort_unless($user->canReturnToEmployer(), 403);
+            // Unfinished Job Seeker answers are kept so the next switch resumes where the user stopped.
+            $user->setup_answers = ['mode' => 'employer'] + $user->setup_answers;
+            $user->setup_completed_at = now();
+            $user->save();
+
+            return redirect()->route($user->homeRoute())->with('mode_switched', 'Employer');
         });
     }
 

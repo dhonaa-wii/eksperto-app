@@ -31,6 +31,12 @@ class Industries
         'other' => 'Others',
     ];
 
+    // Default job post image, shown when the employer uploads no photo. Files are built by scripts/generate-industry-covers.js.
+    public static function cover(?string $key): string
+    {
+        return asset('images/industries/'.(array_key_exists((string) $key, self::NAMES) ? $key : 'other').'.svg');
+    }
+
     public static function icon(?string $key): string
     {
         return match ($key) {

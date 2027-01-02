@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }} | EKSPERTO</title>
+    <x-font-preload />
     @vite('resources/css/landing.css')
 </head>
 <body class="min-h-screen bg-surface font-body-md text-on-surface">

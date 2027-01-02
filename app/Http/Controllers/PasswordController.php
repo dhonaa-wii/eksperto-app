@@ -16,7 +16,7 @@ class PasswordController extends Controller
         $data = $request->validate(['email' => ['required', 'email']]);
         Password::sendResetLink($data);
 
-        return back()->with('status', 'If an account matches this email, we have sent password reset instructions.');
+        return back()->with(['status' => 'If an account matches this email, we have sent password reset instructions.', 'status_info' => true]);
     }
 
     public function edit(Request $request, string $token)

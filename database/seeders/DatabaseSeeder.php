@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(LocalAdminSeeder::class);
+        $this->call([LocalAdminSeeder::class, IndustryTaskSeeder::class]);
 
         if (! User::where('email', 'test@example.com')->exists()) {
             User::factory()->create([

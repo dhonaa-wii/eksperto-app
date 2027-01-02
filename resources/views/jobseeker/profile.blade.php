@@ -4,30 +4,14 @@
 
 @section('content')
     @php($sectionIcons = ['Personal details' => 'badge', 'Address' => 'location_on', 'Contact' => 'contact_phone', 'Job preferences' => 'tune', 'Skills' => 'construction', 'Work experience' => 'work'])
-    <div @class(['seeker-profile', 'profile-view' => !isset($resume)])>
-        <aside>
-            <h1 class="font-headline-lg text-headline-md text-primary">
-                @unless(isset($resume))<span class="material-symbols-outlined" aria-hidden="true">account_circle</span>@endunless
-                My profile
-            </h1>
-            <x-profile-sections>
-                @php($profileUrl = isset($resume) ? route('jobseeker.profile') : '')
-                <a href="{{ $profileUrl }}#overview">Overview</a>
-                @foreach ($sections as $heading => $fields)
-                    <a href="{{ $profileUrl }}#{{ Str::slug($heading) }}">{{ $heading }}</a>
-                @endforeach
-                @isset($work)
-                    <a href="{{ $profileUrl }}#certificates">Certificates</a>
-                    <a href="{{ route('jobseeker.resume') }}" @isset($resume) aria-current="page" class="bg-surface-container font-bold" @endisset>Resume</a>
-                @endisset
-            </x-profile-sections>
-        </aside>
+    <div @class(['seeker-profile', 'profile-view employer-page' => !isset($resume), 'resume-page' => isset($resume)])>
         @isset($resume)
             <div class="resume-preview">
+                <a class="request-back" href="{{ route('jobseeker.profile') }}"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>My profile</a>
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h2 class="font-headline-sm text-headline-sm text-primary">My resume</h2>
-                    <button type="submit" form="resume-editor" id="resume-save" hidden class="min-h-11 rounded-md bg-primary px-4 text-sm font-bold text-white">Save changes</button>
-                    <a class="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-3 text-sm font-bold text-white sm:px-5" href="{{ route('jobseeker.resume.download', $resume['includePersonal'] ? ['personal' => 1] : []) }}">
+                    <h1 class="font-headline-sm text-headline-sm text-primary">My resume</h1>
+                    <button type="submit" form="resume-editor" id="resume-save" hidden class="tap-target min-h-9 rounded-md bg-primary px-4 text-sm font-bold text-white">Save changes</button>
+                    <a class="inline-flex tap-target min-h-9 items-center gap-2 rounded-md bg-primary px-3 text-sm font-bold text-white sm:px-4" href="{{ route('jobseeker.resume.download', $resume['includePersonal'] ? ['personal' => 1] : []) }}">
                         <span class="material-symbols-outlined" aria-hidden="true">download</span>Download PDF
                     </a>
                 </div>
@@ -76,6 +60,7 @@
                 </script>
             </div>
         @else
+        <h1 class="sr-only">My profile</h1>
         <div class="profile-content">
             <section id="overview" aria-label="Profile overview" @class(['profile-summary', 'profile-summary-rated' => isset($work)])>
                 <div class="profile-identity">
@@ -108,16 +93,19 @@
                     @else
                         <p>{{ $sections['Account and work']['Operating mode'] }}</p>
                         @if ($user->employer_verification_status === 'verified')
-                            <span class="inline-flex items-center gap-1 text-label-lg text-primary"><span class="material-symbols-outlined" aria-hidden="true">verified</span>Verified employer</span>
+                            <span class="employer-badge"><span class="material-symbols-outlined" aria-hidden="true">verified</span>Verified employer</span>
                         @endif
                     @endisset
                     @if (request()->routeIs('jobseeker.profile'))
-                        <x-edit-profile-link :href="route('jobseeker.profile.edit')" />
+                        <div class="profile-actions">
+                            <a class="request-upload-button" href="{{ route('jobseeker.resume') }}"><span class="material-symbols-outlined" aria-hidden="true">description</span>View resume</a>
+                            <x-edit-profile-link :href="route('jobseeker.profile.edit')" />
+                        </div>
                     @endif
                 </div>
                 @isset($work)
                     <div class="profile-rating">
-                        <h2 class="font-headline-sm font-bold text-primary">Overall rating</h2>
+                        <h2 class="font-headline-sm font-bold text-primary">reytingsss</h2>
                         <div class="profile-rating-stars" aria-hidden="true">
                             @for ($star = 0; $star < 5; $star++)
                                 <span class="material-symbols-outlined">star</span>
@@ -239,6 +227,7 @@
                 </script>
             @endisset
         </div>
+        @include('jobseeker.profile-jobs')
         @endisset
     </div>
 @endsection

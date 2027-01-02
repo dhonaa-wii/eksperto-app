@@ -71,7 +71,8 @@ class RegistrationTest extends TestCase
         $this->get(route('employer.profile'))->assertRedirect(route('employer.pending'));
         $this->get(route('employer.pending'))->assertOk();
         $this->actingAs(User::factory()->create(['is_admin' => true]))
-            ->post(route('admin.applications.decide', $user), ['decision' => 'verify'])->assertRedirect();
+            ->post(route('admin.applications.decide', $user), ['decision' => 'verify', 'revision' => 0,
+                'items' => array_map(fn () => ['status' => 'ok'], \App\Support\EmployerApplication::parts($user->fresh()))])->assertRedirect();
         $this->actingAs($user->fresh());
         $this->get(route('employer.dashboard'))->assertOk()->assertSee('Employer Dashboard')
             ->assertSee(route('employer.profile'))->assertSee('Switch to Job Seeker');
@@ -81,7 +82,14 @@ class RegistrationTest extends TestCase
         $this->get('/account')->assertOk();
         $this->post(route('jobseeker.switch'))->assertRedirect(route('account.setup'));
         $this->actingAs($user->fresh())->get(route('account.setup'))->assertOk()
-            ->assertSee('Switched to Job Seeker')->assertSee('name="sex"', false);
+            ->assertSee('Switched to Job Seeker')->assertSee('name="sex"', false)->assertSee('Back to Employer');
+        $this->post(route('account.setup.store'), ['step' => 'sex', 'sex' => 'male'])->assertSessionHasNoErrors();
+        $this->post(route('account.setup.return-employer'))->assertRedirect(route('employer.dashboard'));
+        $this->actingAs($user->fresh())->get(route('employer.dashboard'))->assertOk()->assertSee('Switched to Employer');
+        $this->assertSame('employer', $user->fresh()->setup_answers['mode']);
+        $this->post(route('account.setup.return-employer'))->assertForbidden();
+        $this->post(route('jobseeker.switch'))->assertRedirect(route('account.setup'));
+        $this->actingAs($user->fresh())->get(route('account.setup'))->assertOk()->assertSee('name="dob"', false);
         $this->assertSame('job_seeker', $user->fresh()->setup_answers['mode']);
         foreach ([
             'sex' => 'male', 'dob' => '1990-01-01',
@@ -97,6 +105,17 @@ class RegistrationTest extends TestCase
         $this->actingAs($user->fresh())->get(route('employer.dashboard'))->assertOk()->assertSee('Switched to Employer');
         $this->actingAs($user->fresh())->post(route('jobseeker.switch'))->assertRedirect(route('jobseeker.dashboard'));
         $this->assertSame('1381300001', $user->fresh()->setup_answers['barangay']);
+    }
+
+    public function test_return_to_employer_is_refused_without_a_verified_employer_mode(): void
+    {
+        $user = User::factory()->create(['account_type' => 'personal', 'setup_completed_at' => null,
+            'setup_answers' => ['account_type' => 'personal', 'mode' => 'job_seeker', 'completed_modes' => ['employer' => true]],
+            'employer_verification_status' => 'pending']);
+        $this->actingAs($user)->get(route('account.setup'))->assertOk()->assertDontSee('Back to Employer');
+        $this->post(route('account.setup.return-employer'))->assertForbidden();
+        $this->assertSame('job_seeker', $user->fresh()->setup_answers['mode']);
+        $this->assertNull($user->fresh()->setup_completed_at);
     }
 
     public function test_development_registration_skips_email_until_verification_is_enabled_again(): void

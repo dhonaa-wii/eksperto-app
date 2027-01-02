@@ -52,12 +52,25 @@ The approved HTML defines the following semantic palette. Hex values are authori
 | Secondary Container / Electric Aqua | `#7DEDFE` | Bright selected/status surfaces |
 | Secondary Fixed / Signal Cyan | `#96F0FF` | High-visibility technical signal accents |
 | Secondary Fixed Dim / Cool Cyan | `#65D6E7` | Telemetry lines, dark-surface labels, active system indicators |
-| Tertiary / Deep Mountain Green | `#113A00` | Deep environmental and success tone |
-| Tertiary Container / Forest Green | `#265211` | Success text and darker landscape layers |
+| Tertiary / Deep Mountain Green | `#113A00` | Hover state of verify buttons; deep environmental tone in illustrations |
+| Tertiary Container / Forest Green | `#265211` | Verify buttons, success and security icons, success text; darker landscape layers in illustrations |
 | Tertiary Fixed / Fresh Growth | `#BCF19E` | Match, verified, completion, and positive-status chips |
 | Tertiary Fixed Dim | `#A1D585` | Supporting success and environmental tint |
 | Error / Alert Red | `#BA1A1A` | Urgent deployment, errors, destructive or exceptional status |
 | Amber rating accent | Tailwind `amber-500` | Review stars only; do not promote to a primary brand color |
+
+### Green usage
+
+Green covers about **8–10%** of the interface color. Treat this as a ceiling: a screen with nothing to confirm, verify, or secure may have no green. Images and SVG illustrations are not counted and keep their own greens.
+
+| Use | Color |
+|---|---|
+| Success feedback and completed steps | `#265211` icon |
+| Verified badges and positive-status chips, including job matches | `#BCF19E` fill with `#072100` text and icon |
+| Verify and approve buttons | `#265211` fill with white text; `#113A00` on hover |
+| Security and safety icons (lock, shield, verified user) | `#265211` |
+
+Do not use green for ordinary buttons, selected options, list bullets, or category icons. Use navy or teal there. Messages that report a rejection or a blocked action do not get the green check.
 
 ### Surfaces and outlines
 
@@ -154,7 +167,11 @@ The system uses a 4 px base with an 8 px visual rhythm:
 - Content is centered at a maximum width of **1280 px** (`max-w-7xl`).
 - The core dashboard uses an asymmetric **68% / 32%** split with a 24 px gap.
 - Summary metrics use four equal columns at large widths.
-- Section groups are separated by 32 px; card stacks by 16 px; inner card padding is 16–24 px.
+- Section groups are separated by 32 px; cards by the shared card gap below; inner card padding is 16–24 px.
+
+### Card gap
+
+Use `var(--card-gap)` from `resources/css/landing.css` between separate cards, both stacked and side by side, on every new or changed screen. It is 8 px on phones and grows to 12 px on wide screens, as on the Job Seeker profile. Do not reuse a card's inner padding as the gap.
 
 Alignment is disciplined and left-led. Rates align to the right edge of job cards. Icons, labels, chips, and metadata sit on shared baselines. Avoid arbitrary offsets or centered marketing-page layouts inside the operational dashboard.
 
@@ -175,13 +192,32 @@ The approved desktop design uses a **fixed vertical primary navigation**, not a 
 
 The 64 px top bar provides the horizontal navigation layer:
 
-- large rounded search field for jobs, skills, or barangay;
+- no search field for now (removed on 2026-12-30);
 - location chip with map-pin icon and underlined “Change” action (shown only at extra-large widths);
 - chat and notification icon buttons;
 - divider;
 - user avatar, verified indicator, name, and availability status.
 
 Keep the utility bar white with a quiet lower border/shadow. Do not turn it into a second full menu or relocate primary destinations into it without a responsive requirement.
+
+### Top bar links on desktop
+
+Approved on 2027-01-01 for every top bar. Show state with the text only: no background and no underline.
+
+- Normal: gray, medium weight. Hover or open: navy. Current page: navy and bold. Keyboard focus: the standard outline.
+- Wrap the label in `<span class="nav-label" data-label="…">` so links do not shift when one becomes bold.
+- In a dropdown, the current page is also navy and bold without a background. Keep the pale background on hover there.
+
+### Menus on phones and tablets
+
+Approved on 2026-12-29 for new and changed top bars. The admin top bar (`admin/dashboard.blade.php`) is the reference. The job seeker and employer top bar (`jobseeker/layout.blade.php`) uses the same pattern.
+
+- Below 1024 px, keep the bar to one 64 px row: hamburger button and EKSPERTO on the left, notifications and the profile on the right. Do not put the links in a second row.
+- The hamburger opens the same links in a full-width white menu under the bar, one link per row, at least 44 px tall. The current page has a pale-blue row across the full width.
+- The menu closes with the button, Escape, or a tap outside. The button reports its state with `aria-expanded`.
+- Links that are a dropdown on desktop, such as Job post and the admin's Employer accounts (both use the `x-nav-group` component), are tap-to-expand rows in this menu, with an arrow and indented links (approved on 2027-01-01). The group with the current page starts open, and opening a group closes the others (give each `details` the same `name`). Links without sub-links have no arrow. Links that are not available yet stay grey.
+- If the profile name does not fit, show only the avatar. Do not cut the name off.
+- From 1024 px, show the links in the bar and hide the hamburger.
 
 ## 7. Hero and Environmental Illustration
 
@@ -204,6 +240,8 @@ Preserve all three identity layers—nature, built infrastructure, and technolog
 ### Buttons
 
 - Standard radius: **12 px**.
+- Size (requested on 2026-12-30): buttons look compact. Use `var(--button-height)` (36 px), 13 px labels, and about 14 px side padding. Full-width sign-in buttons are 40 px. Do not make buttons larger on new screens.
+- Keep a 44 px tap area around compact buttons. `landing.css` adds it to the shared button classes; add `tap-target` to other buttons.
 - Primary action: `#003553` with white text; compact shadow; hover may move toward `#164C70`.
 - Hero action: `#006874` with white text; hover uses `#7DEDFE` with `#006B77` text.
 - Secondary dark action: translucent/solid `#164C70` with white text and cyan icon.
@@ -224,11 +262,16 @@ Preserve all three identity layers—nature, built infrastructure, and technolog
 - Radius: **16 px** for cards and large panels; 12 px for controls and icon wells; full pill for statuses/filters.
 - Default elevation: very soft `shadow-sm`, visually close to `0 1px 8px rgba(0,0,0,0.04)`.
 - Hover elevation: `shadow-md`; do not use heavy floating-card shadows.
+- Lists of cards always use one column, on every width. Metric and profile layouts keep their own columns. Use the card gap in section 5 between cards.
+- Put a card's main action at its lower right, as a compact filled button (see Buttons).
+- When a card has several secondary actions, put them in a three-dot menu at its upper right and keep the main action visible, as on Posted jobs (requested on 2026-12-30). The menu closes with Escape or a tap outside.
+- Headings and labels above a card list line up with the card contents, not with the card's border. Text must not touch or cross a card line.
+- Filter panels beside a list, such as Account types, also use one column. Below 768 px, where the panel would be full width, show it as a dropdown: one 44 px row with the panel title, the total count, and an arrow. The total is in the red badge when it counts items that need action, such as pending accounts. The options open over the list (requested on 2027-01-01).
 - Borders are sparse. Separation comes from white cards against `#F6F9FF`, pale blue fills, and occasional quiet rules.
 
 ### Summary metric cards
 
-Four-column desktop grid, collapsing to two then one. Each card pairs uppercase compact labeling, a large 36 px metric, a contextual trend/status line, and a 48 px tinted icon well. Icon wells vary semantically across teal, blue, and green while staying within the approved palette.
+Four-column desktop grid, collapsing to two then one. Each card pairs uppercase compact labeling, a large 36 px metric, a contextual trend/status line, and a 48 px tinted icon well. Icon wells vary semantically across teal and blue; green is only for the uses listed under Green usage.
 
 ### Job listings
 
@@ -260,7 +303,14 @@ The “Technician Passport” is a white card containing a real worker portrait,
 
 ### Tables
 
-Tables sit in a white 16 px-radius clipped container. The header is pale blue, uppercase/compact, and left aligned. Rows have generous 16 px cell padding and subtle pale-blue separators. Currency is bold and aligned; status is a semantic pill; narrow layouts must scroll horizontally rather than crush content.
+Tables sit in a white 16 px-radius clipped container. The header is pale blue, uppercase/compact, and left aligned. Rows have generous 16 px cell padding and subtle pale-blue separators. Currency is bold and aligned; status is a semantic pill; content must never be crushed or overlap.
+
+When a table does not fit its space, show each row as a separate card instead of scrolling sideways (approved on 2026-12-29):
+
+- Switch at the width where the full table stops fitting, counting any panel beside it, not only at phone width. The administrator account lists switch below 1152 px.
+- Show only the important details: the name, its type or status, the key date, and the action button. Leave the rest for the detail page.
+- Reuse the same table markup and restyle it with CSS (`.review-table` in `landing.css`), so there is one source for both layouts.
+- Check the widths between phone and desktop too, on both sides of the switch.
 
 ## 9. Icons and Images
 
@@ -305,7 +355,7 @@ Images use `object-cover`; avatars are circular, while project and profile image
 
 The source includes responsive behavior at small, large, and extra-large breakpoints:
 
-- Base/narrow: single-column metric cards and content stacks; job card header/actions stack vertically; tables scroll horizontally; filter chips scroll horizontally.
+- Base/narrow: single-column metric cards and content stacks; job card header/actions stack vertically; tables become one-column cards (see Tables); filter chips scroll horizontally.
 - Small (`sm`): metric cards become two columns; sector cards become three columns; job header and action rows become horizontal when space permits.
 - Large (`lg`): hero expands to 48 px display typography and 64 px vertical padding; metric cards become four columns; the core dashboard becomes the 68/32 two-column layout; card padding increases to 24 px.
 - Extra large (`xl`): location chip and hero verification node appear.

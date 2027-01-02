@@ -159,7 +159,12 @@
     @if ($age !== null && $step === 'working_age')
         <p class="setup-age-note"><span class="material-symbols-outlined" aria-hidden="true">event</span> Age {{ $age }} · {{ $age >= 60 ? 'Senior age group (60+)' : 'Under 60' }}</p>
     @endif
+    @if ($returnsToEmployer ?? false)
+        <form id="mode-switch-form" method="post" action="{{ route('account.setup.return-employer') }}">@csrf</form>
+        <x-mode-switch-loading destination="Employer" />
+    @endif
     <x-slot:navigation>
+        @if ($returnsToEmployer ?? false)<div class="setup-navigation-start">@endif
         @if (isset($formAction))
             <a class="setup-back" href="{{ route('jobseeker.dashboard') }}">Back to Job Seeker</a>
         @elseif ($previous)
@@ -168,6 +173,12 @@
             </a>
         @else
             <button class="setup-back" disabled><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Back</button>
+        @endif
+        @if ($returnsToEmployer ?? false)
+            <button class="setup-back" type="submit" form="mode-switch-form">
+                <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span> Back to Employer
+            </button>
+        </div>
         @endif
         <button class="setup-next" type="submit" form="setup-answer">
             {{ $submitsVerification ? 'Submit for PESO verification' : ($last ? 'Finish setup' : 'Next') }}
