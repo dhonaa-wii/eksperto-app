@@ -1,5 +1,11 @@
 # EKSPERTO project progress
 
+## 2027-01-02 - Merged into main on GitHub (main)
+
+At the user's request, `feature/job-posts-and-profiles` was merged into `main` and pushed. This completes the unfinished item in the entry below.
+
+Verified: the merge was a fast-forward with no conflicts. Tests were not run again because the code did not change.
+
 ## 2027-01-02 - Work since the initial commit pushed to GitHub (feature/job-posts-and-profiles)
 
 At the user's request, all work since the initial commit was committed and pushed to the `feature/job-posts-and-profiles` branch. `main` is unchanged.
